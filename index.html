@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RoSmUsiK</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background: radial-gradient(circle at top,#3b0b5c,#12001f);
+  color:white;
+  text-align:center;
+}
+
+/* GLOW TEXT */
+.glow{
+  font-size:42px;
+  color:#ff9d00;
+  text-shadow:0 0 10px #ff9d00,0 0 30px #ff6a00;
+}
+
+/* SUBTITLE */
+.sub{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+/* CONTAINER */
+.container{
+  padding:20px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius:20px;
+  padding:20px;
+  margin:10px;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 10px rgba(255,0,255,0.3);
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(255,0,255,0.8);
+}
+
+/* SECTION */
+.section{
+  display:none;
+  padding:20px;
+}
+
+.active{
+  display:block;
+}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:15px 25px;
+  background:#25D366;
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 0 10px #25D366;
+}
+
+/* BACK */
+.back{
+  margin-top:20px;
+  display:block;
+  color:#ccc;
+  cursor:pointer;
+}
+
+/* IMAGE BAND */
+.band-img{
+  width:90%;
+  max-width:300px;
+  border-radius:20px;
+  margin-top:10px;
+  box-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+/* TITLE SMALL */
+.title{
+  font-size:26px;
+  color:#fff;
+  text-shadow:0 0 10px #fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="section active">
+
+  <h1 class="glow">🎵 RoSmUsiK</h1>
+  <div class="sub">Selamat datang 👋</div>
+  <p>Mau buat acara apa?</p>
+
+  <div class="card" onclick="show('wedding')">💍 Wedding</div>
+  <div class="card" onclick="show('ulang')">🎂 Ulang Tahun</div>
+  <div class="card" onclick="show('cafe')">☕ Cafe</div>
+  <div class="card" onclick="show('band')">🎤 Band Performance</div>
+  <div class="card" onclick="show('profile')">🎥 Profile</div>
+
+  <a class="btn" href="https://wa.me/6285716820537?text=Halo%20mau%20booking%20band">
+    Chat Admin
+  </a>
+
+</div>
+
+<!-- WEDDING -->
+<div id="wedding" class="section">
+  <div class="title">💍 Wedding Package</div>
+
+  <img class="band-img" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3">
+
+  <h2>1,7 juta aja 🔥</h2>
+  <p>Band wedding elegan & profesional</p>
+
+  <a class="btn" href="https://wa.me/6285716820537">Booking Sekarang</a>
+  <span class="back" onclick="show('home')">⬅ Kembali</span>
+</div>
+
+<!-- ULANG TAHUN -->
+<div id="ulang" class="section">
+  <div class="title">🎂 Ulang Tahun</div>
+
+  <img class="band-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4">
+
+  <h2>Mulai 1 juta 🎉</h2>
+  <p>Bikin party makin seru!</p>
+
+  <a class="btn" href="https://wa.me/6285716820537">Booking</a>
+  <span class="back" onclick="show('home')">⬅ Kembali</span>
+</div>
+
+<!-- CAFE -->
+<div id="cafe" class="section">
+  <div class="title">☕ Live Cafe</div>
+
+  <img class="band-img" src="https://images.unsplash.com/photo-1507874457470-272b3c8d8ee2">
+
+  <h2>500rb / show</h2>
+  <p>Akustik santai & cozy</p>
+
+  <a class="btn" href="https://wa.me/6285716820537">Booking</a>
+  <span class="back" onclick="show('home')">⬅ Kembali</span>
+</div>
+
+<!-- BAND -->
+<div id="band" class="section">
+  <div class="title">🎤 Band Performance</div>
+
+  <img class="band-img" src="https://images.unsplash.com/photo-1506157786151-b8491531f063">
+
+  <h2>Professional Band 🔥</h2>
+  <p>Pop • Jazz • Dangdut • Akustik</p>
+
+  <a class="btn" href="https://wa.me/6285716820537">Hire Band</a>
+  <span class="back" onclick="show('home')">⬅ Kembali</span>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="section">
+  <div class="title">🎥 Profile</div>
+
+  <iframe width="90%" height="250"
+    src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+
+  <span class="back" onclick="show('home')">⬅ Kembali</span>
+</div>
+
+</div>
+
+<script>
+function show(id){
+  let s=document.querySelectorAll('.section');
+  s.forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
